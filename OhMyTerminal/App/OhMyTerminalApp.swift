@@ -2,7 +2,7 @@
 //  OhMyTerminalApp.swift
 //  OhMyTerminal
 //
-//  Created by 박범진 on 1/29/26.
+//  Created by Antigravity on 1/29/26.
 //
 
 import SwiftUI
@@ -11,7 +11,7 @@ import SwiftUI
 struct OhMyTerminalApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            DashboardView()
         }
     }
 }

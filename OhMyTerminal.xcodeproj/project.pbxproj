@@ -6,13 +6,54 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		00533E85459645E72C9FF79B /* ServerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C111AF1BD5EB69521D5F17 /* ServerProfile.swift */; };
+		02656F8FC834686C7A0BC4C3 /* RemoteSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049DA783138DDC088B01540B /* RemoteSessionView.swift */; };
+		0526C83EA61523EFFF7E4CE4 /* RemoteSessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99CC2D23F582A496C311706F /* RemoteSessionViewModel.swift */; };
+		06A05CC0818AD3F69E20F19B /* MacroEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E0F7469A04B78E5F2A064EE /* MacroEditorView.swift */; };
+		0B7F22B18B2AC2D826DDD539 /* CitadelSSHClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2656902E89618CF529F1236 /* CitadelSSHClient.swift */; };
+		27CF5D231A8DDCB999B989D5 /* MockSSHClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2DB1DF04284A93647BDD2A0 /* MockSSHClient.swift */; };
+		2958126C1477E20A79A9DF90 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACADF6E9F92E88D015F7FB0D /* AppError.swift */; };
+		431452DDEBBB64F926524F3B /* MacroPadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58877EE1E90D76EB510A29A0 /* MacroPadView.swift */; };
+		57B1D2A0118C0BA3E94D44E4 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 688644678A3D00F44974D2CE /* DashboardView.swift */; };
+		58F0D42E3B0746BE6691C6A5 /* TerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3467990CDAA09EBD909C63F /* TerminalView.swift */; };
+		736BAE99482B363FEDF0D940 /* SSHClientProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FCD296FF4A2AAB321711F9A /* SSHClientProtocol.swift */; };
+		A471F2CD44BE0DF3ABD33939 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAB8A1EDCD7D57D15276119 /* SettingsView.swift */; };
+		A4F0184C422FCAB2D230B786 /* ServerEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A81A6E304259A2F45D2ED6 /* ServerEditorView.swift */; };
+		A7FCC868342910AE3D726449 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602BBDA7E202171AAEE7CFAB /* Constants.swift */; };
+		BEAABB36792B699E3D2F4402 /* MacroItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BECC9CAAA62EE3EDF01586D /* MacroItem.swift */; };
+		CAE022D398B08892A534B06F /* ITermController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFF388D08CFDCBE09A2D3CEF /* ITermController.swift */; };
+		D57A8D99674451775E52D3B8 /* OhMyTerminalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8AE86D2ECC5B811C5C9957D /* OhMyTerminalApp.swift */; };
+		E95E78B8A31B3A1B0839FAE2 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C59392F6CFDB0A281C3A00 /* DashboardViewModel.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		049DA783138DDC088B01540B /* RemoteSessionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RemoteSessionView.swift; sourceTree = "<group>"; };
+		16A81A6E304259A2F45D2ED6 /* ServerEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ServerEditorView.swift; sourceTree = "<group>"; };
+		1FCD296FF4A2AAB321711F9A /* SSHClientProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SSHClientProtocol.swift; sourceTree = "<group>"; };
 		277CEB052F2B351600D4A388 /* OhMyTerminal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OhMyTerminal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E0F7469A04B78E5F2A064EE /* MacroEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacroEditorView.swift; sourceTree = "<group>"; };
+		58877EE1E90D76EB510A29A0 /* MacroPadView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacroPadView.swift; sourceTree = "<group>"; };
+		5BECC9CAAA62EE3EDF01586D /* MacroItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacroItem.swift; sourceTree = "<group>"; };
+		602BBDA7E202171AAEE7CFAB /* Constants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		688644678A3D00F44974D2CE /* DashboardView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		74C59392F6CFDB0A281C3A00 /* DashboardViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		99CC2D23F582A496C311706F /* RemoteSessionViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RemoteSessionViewModel.swift; sourceTree = "<group>"; };
+		ACADF6E9F92E88D015F7FB0D /* AppError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
+		B3467990CDAA09EBD909C63F /* TerminalView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TerminalView.swift; sourceTree = "<group>"; };
+		C2656902E89618CF529F1236 /* CitadelSSHClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CitadelSSHClient.swift; sourceTree = "<group>"; };
+		C4C111AF1BD5EB69521D5F17 /* ServerProfile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ServerProfile.swift; sourceTree = "<group>"; };
+		CAAB8A1EDCD7D57D15276119 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E2DB1DF04284A93647BDD2A0 /* MockSSHClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockSSHClient.swift; sourceTree = "<group>"; };
+		E8AE86D2ECC5B811C5C9957D /* OhMyTerminalApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OhMyTerminalApp.swift; sourceTree = "<group>"; };
+		FFF388D08CFDCBE09A2D3CEF /* ITermController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ITermController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		277CEB072F2B351600D4A388 /* OhMyTerminal */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = OhMyTerminal;
 			sourceTree = "<group>";
 		};
@@ -29,11 +70,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2533C13283420E7D6A9D8C8D /* Error */ = {
+			isa = PBXGroup;
+			children = (
+				ACADF6E9F92E88D015F7FB0D /* AppError.swift */,
+			);
+			path = Error;
+			sourceTree = "<group>";
+		};
 		277CEAFC2F2B351600D4A388 = {
 			isa = PBXGroup;
 			children = (
 				277CEB072F2B351600D4A388 /* OhMyTerminal */,
 				277CEB062F2B351600D4A388 /* Products */,
+				96B2D29E0F67803BD29292AF /* OhMyTerminal */,
 			);
 			sourceTree = "<group>";
 		};
@@ -43,6 +93,111 @@
 				277CEB052F2B351600D4A388 /* OhMyTerminal.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		36BCF2F9C3F875A6530CA0EF /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C4C111AF1BD5EB69521D5F17 /* ServerProfile.swift */,
+				5BECC9CAAA62EE3EDF01586D /* MacroItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3F8790B9B7DA8077BFC148B8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E8AE86D2ECC5B811C5C9957D /* OhMyTerminalApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		42E36E09956F7D0702572E7F /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				E2DB1DF04284A93647BDD2A0 /* MockSSHClient.swift */,
+				1FCD296FF4A2AAB321711F9A /* SSHClientProtocol.swift */,
+				FFF388D08CFDCBE09A2D3CEF /* ITermController.swift */,
+				C2656902E89618CF529F1236 /* CitadelSSHClient.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		55549362ABD890B76272BBA7 /* RemoteControl */ = {
+			isa = PBXGroup;
+			children = (
+				FBE5A448E68ED9EC2A1399DD /* ViewModels */,
+				5C0AE2D6B2C821F69933B0E1 /* Views */,
+			);
+			path = RemoteControl;
+			sourceTree = "<group>";
+		};
+		5C0AE2D6B2C821F69933B0E1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				049DA783138DDC088B01540B /* RemoteSessionView.swift */,
+				58877EE1E90D76EB510A29A0 /* MacroPadView.swift */,
+				B3467990CDAA09EBD909C63F /* TerminalView.swift */,
+				3E0F7469A04B78E5F2A064EE /* MacroEditorView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		926A1E278849E62DF93977B4 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				42E36E09956F7D0702572E7F /* Networking */,
+				36BCF2F9C3F875A6530CA0EF /* Models */,
+				2533C13283420E7D6A9D8C8D /* Error */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		96B2D29E0F67803BD29292AF /* OhMyTerminal */ = {
+			isa = PBXGroup;
+			children = (
+				3F8790B9B7DA8077BFC148B8 /* App */,
+				926A1E278849E62DF93977B4 /* Core */,
+				C182480B3CD720BCCA0358DE /* Features */,
+				D5943E03D836C5767E19D357 /* Utils */,
+			);
+			path = OhMyTerminal;
+			sourceTree = "<group>";
+		};
+		C182480B3CD720BCCA0358DE /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				DCB78CA4E41FA268AEFCF3BD /* Dashboard */,
+				55549362ABD890B76272BBA7 /* RemoteControl */,
+				CAAB8A1EDCD7D57D15276119 /* SettingsView.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		D5943E03D836C5767E19D357 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				602BBDA7E202171AAEE7CFAB /* Constants.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		DCB78CA4E41FA268AEFCF3BD /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				688644678A3D00F44974D2CE /* DashboardView.swift */,
+				74C59392F6CFDB0A281C3A00 /* DashboardViewModel.swift */,
+				16A81A6E304259A2F45D2ED6 /* ServerEditorView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		FBE5A448E68ED9EC2A1399DD /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				99CC2D23F582A496C311706F /* RemoteSessionViewModel.swift */,
+			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -64,8 +219,6 @@
 				277CEB072F2B351600D4A388 /* OhMyTerminal */,
 			);
 			name = OhMyTerminal;
-			packageProductDependencies = (
-			);
 			productName = OhMyTerminal;
 			productReference = 277CEB052F2B351600D4A388 /* OhMyTerminal.app */;
 			productType = "com.apple.product-type.application";
@@ -119,6 +272,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				27CF5D231A8DDCB999B989D5 /* MockSSHClient.swift in Sources */,
+				736BAE99482B363FEDF0D940 /* SSHClientProtocol.swift in Sources */,
+				CAE022D398B08892A534B06F /* ITermController.swift in Sources */,
+				00533E85459645E72C9FF79B /* ServerProfile.swift in Sources */,
+				2958126C1477E20A79A9DF90 /* AppError.swift in Sources */,
+				57B1D2A0118C0BA3E94D44E4 /* DashboardView.swift in Sources */,
+				E95E78B8A31B3A1B0839FAE2 /* DashboardViewModel.swift in Sources */,
+				0526C83EA61523EFFF7E4CE4 /* RemoteSessionViewModel.swift in Sources */,
+				02656F8FC834686C7A0BC4C3 /* RemoteSessionView.swift in Sources */,
+				431452DDEBBB64F926524F3B /* MacroPadView.swift in Sources */,
+				58F0D42E3B0746BE6691C6A5 /* TerminalView.swift in Sources */,
+				A7FCC868342910AE3D726449 /* Constants.swift in Sources */,
+				D57A8D99674451775E52D3B8 /* OhMyTerminalApp.swift in Sources */,
+				0B7F22B18B2AC2D826DDD539 /* CitadelSSHClient.swift in Sources */,
+				BEAABB36792B699E3D2F4402 /* MacroItem.swift in Sources */,
+				06A05CC0818AD3F69E20F19B /* MacroEditorView.swift in Sources */,
+				A471F2CD44BE0DF3ABD33939 /* SettingsView.swift in Sources */,
+				A4F0184C422FCAB2D230B786 /* ServerEditorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
