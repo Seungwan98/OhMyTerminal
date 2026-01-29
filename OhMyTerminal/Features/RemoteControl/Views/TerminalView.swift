@@ -10,54 +10,48 @@ import SwiftUI
 #if canImport(SwiftTerm)
 import SwiftTerm
 
-struct TerminalView: UIViewRepresentable {
+struct TerminalContainerView: UIViewRepresentable {
     @Binding var text: String
-    // We would pass the actual SSH client here to pipe data
-    // var sshClient: SSHClientProtocol
-    
-    func makeUIView(context: Context) -> TerminalView {
-        let terminalView = TerminalView()
-        terminalView.font = UIFont.monospacedSystemFont(ofSize: 12, weight: .regular)
-        terminalView.backgroundColor = .black
-        terminalView.delegate = context.coordinator
-        return terminalView
+
+    func makeUIView(context: Context) -> SwiftTerm.TerminalView {
+        let tv = SwiftTerm.TerminalView(frame: .zero)
+        tv.font = UIFont.monospacedSystemFont(ofSize: 12, weight: .regular)
+        tv.nativeBackgroundColor = .black
+        tv.terminalDelegate = context.coordinator
+        return tv
     }
-    
-    func updateUIView(_ uiView: TerminalView, context: Context) {
-        // Handle updates
-    }
-    
+
+    func updateUIView(_ uiView: SwiftTerm.TerminalView, context: Context) {}
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
-    
+
     class Coordinator: TerminalViewDelegate {
-        var parent: TerminalView
-        
-        init(_ parent: TerminalView) {
+        var parent: TerminalContainerView
+
+        init(_ parent: TerminalContainerView) {
             self.parent = parent
         }
-        
-        func send(source: TerminalView, data: ArraySlice<UInt8>) {
-            // Forward data to SSH
-            // parent.sshClient.write(data)
-        }
-        
-        func sizeChanged(source: TerminalView, newCols: Int, newRows: Int) {
-            // parent.sshClient.resize(cols: newCols, rows: newRows)
-        }
-        
-        func setTerminalTitle(source: TerminalView, title: String) {}
-        func hostCurrentDirectory(source: TerminalView, directory: String?) {}
+
+        func send(source: SwiftTerm.TerminalView, data: ArraySlice<UInt8>) {}
+        func sizeChanged(source: SwiftTerm.TerminalView, newCols: Int, newRows: Int) {}
+        func setTerminalTitle(source: SwiftTerm.TerminalView, title: String) {}
+        func hostCurrentDirectoryUpdate(source: SwiftTerm.TerminalView, directory: String?) {}
+        func scrolled(source: SwiftTerm.TerminalView, position: Double) {}
+        func requestOpenLink(source: SwiftTerm.TerminalView, link: String, params: [String: String]) {}
+        func clipboardCopy(source: SwiftTerm.TerminalView, content: Data) {}
+        func rangeChanged(source: SwiftTerm.TerminalView, startY: Int, endY: Int) {}
     }
 }
 
+typealias TerminalView = TerminalContainerView
+
 #else
 
-// Fallback if SwiftTerm is not installed yet
 struct TerminalView: View {
     @Binding var text: String
-    
+
     var body: some View {
         VStack {
             Text("Terminal Emulator")
@@ -65,7 +59,7 @@ struct TerminalView: View {
             Text("Please add 'SwiftTerm' package to enable the full terminal.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            
+
             ScrollView {
                 Text(text)
                     .font(.system(.body, design: .monospaced))

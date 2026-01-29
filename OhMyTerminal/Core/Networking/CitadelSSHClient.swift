@@ -27,11 +27,14 @@ class CitadelSSHClient: SSHClientProtocol {
         }
         
         do {
-            // Citadel connection logic
+            // Citadel connection logic (0.12 API)
             let client = try await SSHClient.connect(
                 host: profile.host,
                 port: profile.port,
-                authenticationMethod: .password(profile.password ?? ""),
+                authenticationMethod: .passwordBased(
+                    username: profile.username,
+                    password: profile.password ?? ""
+                ),
                 hostKeyValidator: .acceptAnything(), // Note: In prod, validate host keys!
                 reconnect: .never
             )
@@ -71,17 +74,7 @@ class CitadelSSHClient: SSHClientProtocol {
         }
         
         let output = try await client.executeCommand(command)
-        
-        // Citadel returns output as ByteBuffer or Data, we convert to String
-        // Merging stdout and stderr for simplicity
-        var result = ""
-        if let stdout = String(buffer: output.stdout) {
-            result += stdout
-        }
-        if let stderr = String(buffer: output.stderr), !stderr.isEmpty {
-            result += "\n[Error]\n\(stderr)"
-        }
-        return result
+        return String(buffer: output)
     }
     
     // Interactive shell stream (for Terminal View)
@@ -97,7 +90,7 @@ class CitadelSSHClient: SSHClientProtocol {
 }
 
 extension String {
-    init?(buffer: ByteBuffer) {
+    init(buffer: ByteBuffer) {
         self = buffer.getString(at: 0, length: buffer.readableBytes) ?? ""
     }
 }

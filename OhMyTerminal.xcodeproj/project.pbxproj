@@ -25,6 +25,8 @@
 		CAE022D398B08892A534B06F /* ITermController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFF388D08CFDCBE09A2D3CEF /* ITermController.swift */; };
 		D57A8D99674451775E52D3B8 /* OhMyTerminalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8AE86D2ECC5B811C5C9957D /* OhMyTerminalApp.swift */; };
 		E95E78B8A31B3A1B0839FAE2 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C59392F6CFDB0A281C3A00 /* DashboardViewModel.swift */; };
+		CC0000000000000000000001 /* Citadel in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000001 /* Citadel */; };
+		CC0000000000000000000002 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000002 /* SwiftTerm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -64,6 +66,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC0000000000000000000001 /* Citadel in Frameworks */,
+				CC0000000000000000000002 /* SwiftTerm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -219,6 +223,10 @@
 				277CEB072F2B351600D4A388 /* OhMyTerminal */,
 			);
 			name = OhMyTerminal;
+			packageProductDependencies = (
+				BB0000000000000000000001 /* Citadel */,
+				BB0000000000000000000002 /* SwiftTerm */,
+			);
 			productName = OhMyTerminal;
 			productReference = 277CEB052F2B351600D4A388 /* OhMyTerminal.app */;
 			productType = "com.apple.product-type.application";
@@ -247,6 +255,10 @@
 			);
 			mainGroup = 277CEAFC2F2B351600D4A388;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AA0000000000000000000001 /* XCRemoteSwiftPackageReference "Citadel" */,
+				AA0000000000000000000002 /* XCRemoteSwiftPackageReference "SwiftTerm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 277CEB062F2B351600D4A388 /* Products */;
 			projectDirPath = "";
@@ -495,6 +507,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA0000000000000000000001 /* XCRemoteSwiftPackageReference "Citadel" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/orlandos-nl/Citadel.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.7.0;
+			};
+		};
+		AA0000000000000000000002 /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BB0000000000000000000001 /* Citadel */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000001 /* XCRemoteSwiftPackageReference "Citadel" */;
+			productName = Citadel;
+		};
+		BB0000000000000000000002 /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000002 /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 277CEAFD2F2B351600D4A388 /* Project object */;
 }
