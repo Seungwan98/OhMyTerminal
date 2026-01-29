@@ -14,12 +14,10 @@ import NIO
 class CitadelSSHClient: SSHClientProtocol {
     @Published var isConnected: Bool = false
     @Published var connectionStatus: String = "Disconnected"
-    
+
     private var client: SSHClient?
-    private var shellChannel: Channel?
-    
-    // For keeping the connection alive or handling async tasks
-    private var task: Task<Void, Never>?
+    private var stdinWriter: TTYStdinWriter?
+    private var shellTask: Task<Void, Error>?
     
     func connect(profile: ServerProfile) async throws {
         await MainActor.run {
@@ -58,6 +56,9 @@ class CitadelSSHClient: SSHClientProtocol {
     }
     
     func disconnect() {
+        shellTask?.cancel()
+        shellTask = nil
+        stdinWriter = nil
         Task {
             try? await client?.close()
             self.client = nil
@@ -77,15 +78,47 @@ class CitadelSSHClient: SSHClientProtocol {
         return String(buffer: output)
     }
     
-    // Interactive shell stream (for Terminal View)
-    // This is more complex in Citadel, simplified here for 'execute' focus
-    func writeToStream(_ data: String) {
-        // Implementation for interactive PTY would go here
-        // Requires opening a .shell() channel and writing to its stdin
+    func startShell(onData: @escaping @Sendable ([UInt8]) -> Void) async throws {
+        guard let client = client else {
+            throw AppError.sshConnectionFailed("Not connected")
+        }
+
+        shellTask = Task {
+            try await client.withPTY(
+                .init(
+                    wantReply: true,
+                    term: "xterm-256color",
+                    terminalCharacterWidth: 80,
+                    terminalRowHeight: 24,
+                    terminalPixelWidth: 0,
+                    terminalPixelHeight: 0,
+                    terminalModes: .init([:])
+                )
+            ) { [weak self] inbound, writer in
+                self?.stdinWriter = writer
+
+                for try await chunk in inbound {
+                    switch chunk {
+                    case .stdout(let buffer):
+                        onData(Array(buffer.readableBytesView))
+                    case .stderr(let buffer):
+                        onData(Array(buffer.readableBytesView))
+                    }
+                }
+            }
+        }
     }
-    
-    func resizeWindow(cols: Int, rows: Int) {
-        // Send window change request
+
+    func writeToShell(_ data: [UInt8]) async throws {
+        guard let writer = stdinWriter else { return }
+        var buffer = ByteBufferAllocator().buffer(capacity: data.count)
+        buffer.writeBytes(data)
+        try await writer.write(buffer)
+    }
+
+    func resizeShell(cols: Int, rows: Int) async throws {
+        guard let writer = stdinWriter else { return }
+        try await writer.changeSize(cols: cols, rows: rows, pixelWidth: 0, pixelHeight: 0)
     }
 }
 
@@ -103,7 +136,8 @@ class CitadelSSHClient: SSHClientProtocol {
     func connect(profile: ServerProfile) async throws { throw AppError.sshConnectionFailed("Citadel package missing") }
     func disconnect() {}
     func executeCommand(_ command: String) async throws -> String { return "" }
-    func writeToStream(_ data: String) {}
-    func resizeWindow(cols: Int, rows: Int) {}
+    func startShell(onData: @escaping @Sendable ([UInt8]) -> Void) async throws {}
+    func writeToShell(_ data: [UInt8]) async throws {}
+    func resizeShell(cols: Int, rows: Int) async throws {}
 }
 #endif

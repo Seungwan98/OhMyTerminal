@@ -31,11 +31,16 @@ class MockSSHClient: SSHClientProtocol {
         return "Mock Output for command: \(command)\n"
     }
     
-    func writeToStream(_ data: String) {
-        print("Mock Write: \(data)")
+    func startShell(onData: @escaping @Sendable ([UInt8]) -> Void) async throws {
+        let welcome = Array("Mock Shell Ready\r\n$ ".utf8)
+        onData(welcome)
     }
-    
-    func resizeWindow(cols: Int, rows: Int) {
+
+    func writeToShell(_ data: [UInt8]) async throws {
+        print("Mock Write: \(String(bytes: data, encoding: .utf8) ?? "")")
+    }
+
+    func resizeShell(cols: Int, rows: Int) async throws {
         print("Mock Resize: \(cols)x\(rows)")
     }
 }

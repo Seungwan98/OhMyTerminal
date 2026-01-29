@@ -10,19 +10,18 @@ import Combine
 
 class RemoteSessionViewModel: ObservableObject {
     let profile: ServerProfile
-    
-    // Switch to Protocol type to allow swapping Mock/Real
+
     @Published var sshClient: any SSHClientProtocol
-    
     @Published var outputLog: String = ""
     @Published var isConnecting: Bool = false
     @Published var errorMessage: String?
-    
     @Published var macros: [MacroItem] = []
-    
+    @Published var isShellReady: Bool = false
+
+    var terminalDataHandler: (([UInt8]) -> Void)?
+
     init(profile: ServerProfile) {
         self.profile = profile
-        // Initialize with Real Client (fallback to Mock if package missing)
         self.sshClient = CitadelSSHClient()
         loadMacros()
     }
@@ -70,12 +69,34 @@ class RemoteSessionViewModel: ObservableObject {
             do {
                 try await sshClient.connect(profile: profile)
                 await MainActor.run { isConnecting = false }
+                try await startShell()
             } catch {
                 await MainActor.run {
                     isConnecting = false
                     errorMessage = error.localizedDescription
                 }
             }
+        }
+    }
+
+    private func startShell() async throws {
+        try await sshClient.startShell { [weak self] bytes in
+            DispatchQueue.main.async {
+                self?.terminalDataHandler?(bytes)
+            }
+        }
+        await MainActor.run { isShellReady = true }
+    }
+
+    func sendToShell(_ data: [UInt8]) {
+        Task {
+            try? await sshClient.writeToShell(data)
+        }
+    }
+
+    func resizeShell(cols: Int, rows: Int) {
+        Task {
+            try? await sshClient.resizeShell(cols: cols, rows: rows)
         }
     }
     
